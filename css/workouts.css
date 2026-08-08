@@ -1,0 +1,552 @@
+/* fallow-ignore-file unused-file */
+/* Workouts Specific Styles */
+/* Import the base styles to use variables and common styles */
+@import url('base.css');
+
+/* Apply padding to body if needed */
+body {
+    padding-bottom: var(--spacing-xl);
+}
+
+#personalizedWorkouts {
+    padding: var(--spacing-lg);
+    background-color: var(--color-bg-default);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-lg);
+}
+
+.workout-card {
+    /* Base card styles inherited via .card-base in base.css */
+}
+
+.workout-info {
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.workout-card h3 {
+    margin-top: 0;
+    margin-bottom: var(--spacing-xs);
+    font-size: var(--font-size-lg);
+    text-transform: capitalize;
+}
+
+/* .badges and .badge base styles are in base.css */
+
+.badge-muscle { background-color: rgba(255, 123, 0, 0.15); color: var(--color-brand-primary); }
+.badge-equip { background-color: #E5E7EB; color: #374151; }
+.badge-diff { background-color: rgba(16, 185, 129, 0.15); color: #10B981; }
+
+.workout-instructions {
+    margin-bottom: var(--spacing-md);
+    line-height: 1.5;
+    color: var(--color-text-default);
+    flex-grow: 1;
+}
+
+.btn-read-more {
+    background: none;
+    border: none;
+    color: var(--color-brand-primary);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: var(--spacing-sm);
+    text-align: left;
+    font-size: var(--font-size-sm);
+}
+
+.btn-read-more:hover {
+    text-decoration: underline;
+}
+
+.workout-dur {
+    display: block;
+    margin-top: auto;
+    font-weight: bold;
+    color: var(--color-brand-primary);
+    border-top: 1px solid var(--color-border-default);
+    padding-top: var(--spacing-sm);
+}
+
+/* Container for main content, inheriting max-width and padding from base */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+
+/* Main content sections */
+main section {
+    margin-bottom: var(--spacing-xl);
+    /* Consistent spacing between sections */
+    padding: var(--spacing-lg);
+    /* Add padding to sections */
+    background-color: var(--color-bg-default);
+    /* White background for sections */
+    border-radius: var(--border-radius);
+    /* Rounded corners for sections */
+    box-shadow: var(--box-shadow);
+    /* Add shadow to sections */
+}
+
+main h1,
+main h2 {
+    color: var(--color-brand-secondary);
+    /* Secondary brand color for headings */
+    margin-bottom: var(--spacing-lg);
+    /* Space below headings */
+    text-align: center;
+    /* Center headings */
+}
+
+/* Workout Overview Section */
+.workout-overview {
+    text-align: center;
+}
+
+.workout-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    /* Use spacing variable */
+    margin-bottom: var(--spacing-lg);
+    /* Space below stats cards */
+}
+
+.workout-stats .stat-card {
+    text-align: center;
+}
+
+.workout-stats .stat-card i {
+    font-size: 2.5rem;
+    color: var(--color-brand-primary);
+    /* Primary brand color for icons */
+    margin-bottom: var(--spacing-sm);
+    /* Use spacing variable */
+}
+
+.workout-stats .stat-card h3 {
+    color: var(--color-text-on-dark);
+    /* White text for headings */
+    margin-bottom: var(--spacing-sm);
+    /* Use spacing variable */
+    font-size: var(--font-size-lg);
+    /* Use font size from base */
+}
+
+.workout-stats .stat-card p {
+    font-size: var(--font-size-xl);
+    /* Use font size from base */
+    font-weight: 600;
+    color: var(--color-brand-primary);
+    /* Primary brand color for values */
+}
+
+/* Weekly Schedule Section */
+.workout-schedule {
+    /* Inherits section styles */
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    /* Use spacing variable */
+}
+
+.day-card {
+    background-color: var(--color-bg-card);
+    /* Dark card background */
+    color: var(--color-text-on-dark);
+    /* White text */
+    border-radius: var(--border-radius);
+    /* Use border-radius from base */
+    padding: var(--spacing-md);
+    /* Use spacing variable */
+    transition: var(--transition);
+    /* Use transition from base */
+    box-shadow: var(--box-shadow);
+    /* Add shadow from base */
+    display: flex;
+    /* Use flexbox for layout */
+    flex-direction: column;
+    /* Stack content vertically */
+    justify-content: space-between;
+    /* Space out content */
+}
+
+.day-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--box-shadow-lg);
+    /* Larger shadow on hover */
+}
+
+.day-card h3 {
+    color: var(--color-brand-primary);
+    /* Primary brand color for day names */
+    margin-bottom: var(--spacing-md);
+    /* Use spacing variable */
+    font-size: var(--font-size-lg);
+    /* Use font size from base */
+    text-align: center;
+    /* Center day names */
+}
+
+.workout-content {
+    /* Content inside the day card */
+    flex-grow: 1;
+    /* Allow content to take up available space */
+    margin-bottom: var(--spacing-md);
+    /* Space below workout description */
+    text-align: center;
+    /* Center workout text */
+}
+
+.workout-content p {
+    font-size: var(--font-size-md);
+    /* Use font size from base */
+    color: var(--color-text-on-dark);
+    /* White text */
+}
+
+
+.log-workout-btn {
+    width: 100%;
+    /* Make button full width */
+    /* Inherits styles from .btn.primary in base.css */
+}
+
+/* Exercise Library Section */
+.exercise-library {
+    /* Inherits section styles */
+}
+
+/* Explorer Controls Section */
+.explorer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    background: var(--color-bg-card);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-sm);
+    align-items: center;
+}
+
+.explorer-controls input,
+.explorer-controls select {
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--border-radius-sm);
+    flex: 1;
+    min-width: 120px;
+}
+
+.explorer-controls button {
+    flex: 0 0 auto;
+}
+
+#explorerSpinner, #explorerEmptyState {
+    text-align: center;
+    padding: var(--spacing-lg);
+    color: var(--color-text-light);
+}
+
+.filter-btn:hover {
+    background-color: var(--color-brand-primary);
+    /* Primary brand color on hover */
+    color: var(--color-text-on-primary);
+    /* White text on hover */
+}
+
+.filter-btn.active {
+    background-color: var(--color-brand-primary);
+    /* Primary brand color when active */
+    color: var(--color-text-on-primary);
+    /* White text when active */
+}
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.exercise-card h3 {
+    color: var(--color-brand-primary);
+    /* Primary brand color for exercise names */
+    margin-bottom: var(--spacing-sm);
+    /* Use spacing variable */
+    font-size: var(--font-size-lg);
+    /* Use font size from base */
+}
+
+.exercise-card p {
+    color: var(--color-text-on-dark);
+    /* White text for description */
+    margin-bottom: var(--spacing-md);
+    /* Use spacing variable */
+    font-size: var(--font-size-md);
+    /* Use font size from base */
+}
+
+.exercise-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-sm);
+    /* Use font size from base */
+    color: var(--color-text-light);
+    /* Lighter grey text for details */
+}
+
+.exercise-details .difficulty {
+    font-weight: 600;
+}
+
+.exercise-details .category {
+    font-style: italic;
+}
+
+
+/* Workout Log Section */
+.workout-log {
+    /* Inherits section styles */
+}
+
+.workout-log-container {
+    background-color: var(--color-bg-card);
+    /* Dark card background */
+    color: var(--color-text-on-dark);
+    /* White text */
+    padding: var(--spacing-md);
+    /* Use spacing variable */
+    border-radius: var(--border-radius);
+    /* Use border-radius from base */
+    box-shadow: var(--box-shadow);
+    /* Add shadow from base */
+    overflow-x: auto;
+    /* Add horizontal scroll for small screens */
+}
+
+#workoutLogTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--spacing-md);
+    /* Space above the table */
+}
+
+#workoutLogTable th {
+    background-color: var(--color-bg-alt);
+    /* Alternate background for table header */
+    color: var(--color-brand-secondary);
+    /* Secondary brand color for header text */
+    padding: var(--spacing-sm);
+    /* Use spacing variable */
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-brand-primary);
+    /* Primary brand color border below header */
+}
+
+#workoutLogTable td {
+    padding: var(--spacing-sm);
+    /* Use spacing variable */
+    border-bottom: 1px solid var(--color-border-default);
+    /* Default border color */
+    color: var(--color-text-on-dark);
+    /* White text for table data */
+}
+
+#workoutLogTable tbody tr:last-child td {
+    border-bottom: none;
+    /* No border for the last row */
+}
+
+/* Style for the delete button in the workout log table */
+#workoutLogTable .delete-workout {
+    /* Inherits styles from .btn.secondary in base.css */
+    padding: var(--spacing-xs) var(--spacing-sm);
+    /* Smaller padding for a compact button */
+    font-size: var(--font-size-sm);
+    /* Smaller font size */
+}
+
+
+/* Workout Logging Modal - Overrides base modal styles */
+#logWorkoutModal .modal-content {
+    max-width: 500px;
+    background-color: var(--color-bg-default);
+    /* White background for modal content */
+    color: var(--color-text-default);
+    /* Default text color */
+    padding: var(--spacing-lg);
+    /* Use spacing variable */
+    border-radius: var(--border-radius);
+    /* Use border-radius from base */
+    box-shadow: var(--box-shadow-lg);
+    /* Larger shadow for modal */
+}
+
+#logWorkoutModal h2 {
+    color: var(--color-brand-secondary);
+    /* Secondary brand color for modal title */
+    margin-bottom: var(--spacing-lg);
+    /* Space below title */
+    text-align: center;
+    /* Center modal title */
+}
+
+#logWorkoutForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    /* Use spacing variable for form groups */
+}
+
+#logWorkoutForm .form-group {
+    margin-bottom: 0;
+}
+
+#logWorkoutForm label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    /* Space below label */
+    font-weight: 600;
+    color: var(--color-text-default);
+    /* Default text color for labels */
+}
+
+#logWorkoutForm input[type="number"],
+#logWorkoutForm select,
+#logWorkoutForm textarea {
+    width: 100%;
+    padding: var(--spacing-sm);
+    /* Use spacing variable */
+    border: 1px solid var(--color-border-default);
+    /* Default border color */
+    border-radius: var(--border-radius);
+    /* Use border-radius from base */
+    background-color: var(--color-bg-default);
+    /* White background */
+    color: var(--color-text-default);
+    /* Default text color */
+    font-size: var(--font-size-md);
+    /* Use font size from base */
+    transition: var(--transition);
+    /* Use transition from base */
+}
+
+#logWorkoutForm input[type="number"]:focus,
+#logWorkoutForm select:focus,
+#logWorkoutForm textarea:focus {
+    outline: none;
+    border-color: var(--color-brand-primary);
+    /* Primary brand color on focus */
+    box-shadow: 0 0 0 2px rgba(255, 123, 0, 0.2);
+    /* Primary brand color with opacity for focus ring */
+}
+
+#logWorkoutForm button[type="submit"] {
+    /* Inherits styles from .btn.primary in base.css */
+    margin-top: var(--spacing-md);
+    /* Space above the submit button */
+}
+
+/* Close button for the modal */
+#logWorkoutModal .close {
+    color: var(--color-text-light);
+    /* Light grey color for close button */
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: var(--spacing-sm);
+    /* Position from top */
+    right: var(--spacing-sm);
+    /* Position from right */
+    cursor: pointer;
+    transition: var(--transition);
+    /* Smooth transition */
+}
+
+#logWorkoutModal .close:hover,
+#logWorkoutModal .close:focus {
+    color: var(--color-text-default);
+    /* Default text color on hover/focus */
+}
+
+
+/* Responsive Adjustments - Using breakpoints from base.css */
+@media (max-width: 900px) {
+    .schedule-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        /* Adjust min width */
+    }
+
+    .exercise-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        /* Adjust min width */
+    }
+}
+
+@media (max-width: 600px) {
+    .workout-stats {
+        grid-template-columns: 1fr;
+        /* Stack stats cards on small screens */
+    }
+
+    .schedule-grid {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        padding-bottom: var(--spacing-sm);
+        gap: var(--spacing-md);
+    }
+    
+    .schedule-grid .day-card {
+        min-width: 250px;
+        scroll-snap-align: start;
+        flex: 0 0 auto;
+    }
+
+    .exercise-grid {
+        grid-template-columns: 1fr;
+        /* Stack exercise cards on small screens */
+    }
+
+    .exercise-filters {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .filter-btn {
+        width: 100%;
+        max-width: 200px;
+        /* Limit max width of filter buttons */
+    }
+
+    .workout-log-container {
+        overflow-x: auto;
+        /* Enable horizontal scroll for the table */
+    }
+
+    /* Adjust padding for smaller screens */
+    main section {
+        padding: var(--spacing-md);
+    }
+
+    .workout-stats .stat-card,
+    .day-card,
+    .exercise-card {
+        padding: var(--spacing-md);
+    }
+
+    #logWorkoutModal .modal-content {
+        padding: var(--spacing-md);
+    }
+}

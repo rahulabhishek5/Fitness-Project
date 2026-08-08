@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Set up your fitness profile with your age, weight, height, and goals to receive personalised AI workout and diet plans.">
+    <link rel="canonical" href="profile-setup.html">
+    <title>Profile Setup - Personalised Fitness App - Rep-wise</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/profile-setup.css">
+</head>
+
+<body>
+    <!-- action="dashboard.html" method="post" -->
+    <form id="profileForm" class="profile-form card-form">
+        <h2 class="form-title">Enter Details to Get Recommendations</h2>
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="1" max="120" placeholder="e.g., 30" required>
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="" disabled selected>--Select Gender--</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="non-binary">Non-binary</option>
+                <option value="prefer-not-say">Prefer not to say</option>
+            </select>
+        </div>
+        <div class="form-group unit-group">
+            <label for="height">Height:</label>
+            <div class="input-with-unit"> <input type="number" id="height" name="height" step="0.1" min="1" required
+                    placeholder="e.g., 175">
+                <select id="height_unit" name="height_unit">
+                    <option value="cm">cm</option>
+                    <option value="inches">inches</option>
+                    <option value="feet">feet</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group unit-group">
+            <label for="weight">Weight:</label>
+            <div class="input-with-unit"> <input type="number" id="weight" name="weight" step="0.1" min="1" required
+                    placeholder="e.g., 70">
+                <select id="weight_unit" name="weight_unit">
+                    <option value="kg">kg</option>
+                    <option value="lbs">lbs</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group unit-group" id="activityGroup">
+            <label>Activity level (sessions/week):</label>
+            <div class="input-with-unit">
+                <label><input type="radio" name="activity" value="0" /> 1<br /></label>
+                <label><input type="radio" name="activity" value="1" checked /> 2<br /></label>
+                <label><input type="radio" name="activity" value="2" /> 4<br /></label>
+                <label><input type="radio" name="activity" value="3" /> 6<br /></label>
+                <label><input type="radio" name="activity" value="4" /> 7<br /></label>
+            </div>
+        </div>
+
+        <div class="form-group unit-group">
+            <label for="macros">Macro ratios:</label>
+            <div class="input-with-unit">
+                <label><input type="radio" name="ratios" value="0" checked onclick="set_ratio(40,30,30);" />
+                    Balanced<br /></label>
+                <label></label><input type="radio" name="ratios" value="1" onclick="set_ratio(20,40,40);" /> Low
+                Carb<br /></label>
+                <label></label><input type="radio" name="ratios" value="2" onclick="set_ratio(50,30,20);" /> High
+                Carb<br /></label>
+                <div>
+                    <label></label><input type="text" size="2" maxlength="2" id="carbratio" /> % Carbs <br /></label>
+                    <label></label><input type="text" size="2" maxlength="2" id="proteinratio" /> % Proteins
+                    <br /></label>
+                    <label></label><input type="text" size="2" maxlength="2" id="fatratio" /> % Fats <br /></label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="form-group unit-group">
+            <label for="dieting-type">Dieting type:</label>
+            <div class="input-with-unit">
+                <label></label><input type="radio" name="diettype" value="0" checked /> Lose<br /></label>
+                <label></label><input type="radio" name="diettype" value="1" /> Maintain<br /></label>
+                <label></label><input type="radio" name="diettype" value="2" /> Gain <br /></label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="dietaryPrefs">Dietary Preference:</label>
+            <select id="dietaryPrefs" name="dietaryPrefs" required>
+                <option value="">Select one…</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="pescatarian">Pescatarian</option>
+                <option value="omnivore">Omnivore</option>
+                <option value="keto">Keto</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="fitnessLevel">Fitness Level:</label>
+            <select id="fitnessLevel" name="fitnessLevel" required>
+                <option value="">Choose one…</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="preferences">Workout Preferences:</label>
+            <select id="preferences" name="preferences" multiple required>
+                <option value="strength">Strength</option>
+                <option value="cardio">Cardio</option>
+                <option value="flexibility">Flexibility</option>
+                <option value="balance">Balance</option>
+            </select>
+            <small>Select one or more</small>
+        </div>
+
+
+        <div class="form-group">
+            <label for="goals">Fitness Goals:</label>
+            <input type="text" id="goals" name="goals" placeholder="e.g., build muscle, lose fat" required>
+        </div>
+
+        <div class="form-group">
+            <label for="targetCalories">Daily Calorie Target:</label>
+            <input type="number" id="targetCalories" name="targetCalories" min="800" max="4000" required />
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Get Recommendations</button>
+        </div>
+
+
+    </form>
+
+    <!-- <script>
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Stop the page from jumping instantly
+            window.location.href = 'diet.html'; // Redirect manually
+        });
+    </script> -->
+    <script type="module" src="js/auth-guard.js"></script>
+    <script type="module" src="js/nutrition.js"></script>
+    <script type="module" src="js/profile-setup.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your daily nutrition, log meals, and get personalised diet recommendations tailored to your fitness goals.">
+    <link rel="canonical" href="diet.html">
+    <title>Diet Plan - Personalised Fitness App - Rep-wise</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <!-- Link to your base.css and diet.css -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/diet.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <a href="dashboard.html" class="logo-container">
+                    <img src="assets/favicon.png" alt="Fitness App Logo" class="logo">
+                </a>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="workouts.html">Workouts</a></li>
+                    <li><button id="logoutBtn" class="btn-logout">Logout</button></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="diet-overview">
+                <h1 id="dietPlanTitle">Your Personalized Diet Plan</h1>
+                <!-- Section to display user profile information -->
+                <div class="user-profile-summary card"> <!-- Using card class for styling -->
+                    <h3>Profile Summary</h3>
+                    <p><strong>Name:</strong> <span id="profileName">--</span></p>
+                    <p><strong>Age:</strong> <span id="profileAge">--</span></p>
+                    <p><strong>Gender:</strong> <span id="profileGender">--</span></p>
+                    <p><strong>Height:</strong> <span id="profileHeight">--</span></p>
+                    <p><strong>Weight:</strong> <span id="profileWeight">--</span></p>
+                </div>
+            </section>
+            <!-- <div id="dietPlan">Loading your plan…</div> -->
+
+            <!-- somewhere under <body>… -->
+            <section class="progress-dashboard section">
+                <h2>Daily Macro Progress</h2>
+                <div class="progress-grid">
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <span>Calories</span>
+                            <span id="calProgressText">0 / 0 kcal</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="calProgressBar" class="progress-bar bg-cal"></div>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <span>Protein</span>
+                            <span id="proteinProgressText">0 / 0 g</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="proteinProgressBar" class="progress-bar bg-protein"></div>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <span>Carbs</span>
+                            <span id="carbsProgressText">0 / 0 g</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="carbsProgressBar" class="progress-bar bg-carbs"></div>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <div class="progress-header">
+                            <span>Fats</span>
+                            <span id="fatsProgressText">0 / 0 g</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="fatsProgressBar" class="progress-bar bg-fats"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="foodLogSection" class="section card">
+                <h2>Your Food Log</h2>
+                <button id="logFoodBtn" class="btn btn-primary" style="margin-bottom: 1rem;">Log Food</button>
+                <div class="food-log-container table-responsive">
+                    <table id="foodLogTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Meal</th>
+                                <th>Food</th>
+                                <th>Calories</th>
+                                <th>Protein</th>
+                                <th>Carbs</th>
+                                <th>Fats</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="foodLogBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="meal-plan section card">
+                <h2>Interactive Recipe Explorer</h2>
+                <div class="explorer-controls">
+                    <input type="text" id="recipeSearchInput" placeholder="Search recipes (e.g. Chicken)...">
+                    <select id="dietTypeFilter">
+                        <option value="">Any Diet</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="paleo">Paleo</option>
+                        <option value="keto">Keto</option>
+                    </select>
+                    <select id="maxCaloriesFilter">
+                        <option value="">Any Calories</option>
+                        <option value="300">Under 300 kcal</option>
+                        <option value="500">Under 500 kcal</option>
+                        <option value="800">Under 800 kcal</option>
+                    </select>
+                    <button id="searchRecipesBtn" class="btn btn-primary">Search Recipes</button>
+                </div>
+                <div id="recipeSpinner" style="display:none; text-align:center;">Loading recipes...</div>
+                <div id="recipeEmptyState" style="display:none; text-align:center;">No recipes found.</div>
+                
+                <div class="recipe-grid" id="recipeGrid">
+                    <!-- Recipe Cards will render here -->
+                </div>
+            </section>
+
+            <!-- Unified Log Food Modal -->
+            <div id="logFoodModal" class="modal hidden">
+                <div class="modal-content">
+                    <span id="closeFoodModal" class="close-btn">&times;</span>
+                    <h3>Log a Meal</h3>
+                    <form id="foodForm">
+                        <div class="form-group">
+                            <label for="mealTypeSelect">Meal Type</label>
+                            <select id="mealTypeSelect" required style="width:100%; padding:8px;">
+                                <option value="Breakfast">Breakfast</option>
+                                <option value="Lunch">Lunch</option>
+                                <option value="Dinner">Dinner</option>
+                                <option value="Snack">Snack</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodNameInput">Food Name</label>
+                            <input type="text" id="foodNameInput" required style="width:100%; padding:8px;" />
+                        </div>
+                        <div class="form-group">
+                            <label for="caloriesInput">Calories (kcal)</label>
+                            <input type="number" id="caloriesInput" required min="0" style="width:100%; padding:8px;" />
+                        </div>
+                        <div class="form-group">
+                            <label for="proteinInput">Protein (g)</label>
+                            <input type="number" id="proteinInput" required min="0" style="width:100%; padding:8px;" />
+                        </div>
+                        <div class="form-group">
+                            <label for="carbsInput">Carbs (g)</label>
+                            <input type="number" id="carbsInput" required min="0" style="width:100%; padding:8px;" />
+                        </div>
+                        <div class="form-group">
+                            <label for="fatInput">Fats (g)</label>
+                            <input type="number" id="fatInput" required min="0" style="width:100%; padding:8px;" />
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="margin-top:15px; width:100%;">Add to Daily Log</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+        <script type="module" src="js/auth-guard.js"></script>
+        <script type="module" src="js/diet.js"></script>
+        <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

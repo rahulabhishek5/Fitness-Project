@@ -1,0 +1,67 @@
+/* fallow-ignore-file unused-file */
+/* profile-setup.css */
+@import url('base.css');
+
+/* --- Profile Form Layout Overrides --- */
+
+.profile-form .form-title {
+    text-align: center;
+    color: var(--color-brand-secondary);
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+}
+
+/* --- Styling for Input with Units --- */
+.form-group.unit-group .input-with-unit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs) var(--spacing-sm);
+    align-items: center;
+}
+
+.form-group.unit-group .input-with-unit input[type="number"] {
+    flex: 1 1 auto;
+    min-width: 100px;
+}
+
+.form-group.unit-group .input-with-unit select {
+    width: auto;
+    flex-shrink: 0;
+}
+
+/* --- Styling for Radio Buttons & Checkboxes --- */
+.profile-form input[type="radio"],
+.profile-form input[type="checkbox"] {
+    width: auto;
+    height: auto;
+    margin-right: var(--spacing-xs);
+    vertical-align: middle;
+    accent-color: var(--color-brand-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Custom ratio text inputs */
+#macros .input-with-unit div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    align-items: center;
+    margin-top: var(--spacing-xs);
+    width: 100%;
+}
+
+#macros input[type="text"] {
+    width: 60px;
+    text-align: center;
+    padding: 0 var(--spacing-xs);
+}
+
+/* --- Helper Text --- */
+.profile-form small {
+    display: block;
+    margin-top: var(--spacing-xs);
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+}

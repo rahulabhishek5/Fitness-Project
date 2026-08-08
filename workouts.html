@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Access your personalised AI-generated workout plan, browse the exercise library, and log your training sessions.">
+    <link rel="canonical" href="workouts.html">
+    <title>Workouts - Personalised Fitness App - Rep-wise</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/workouts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <a href="dashboard.html" class="logo-container">
+                    <img src="assets/favicon.png" alt="Fitness App Logo" class="logo">
+                </a>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="diet.html">Diet</a></li>
+                    <li><button id="logoutBtn" class="btn-logout">Logout</button></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section id="personalizedWorkouts" class="section">
+                <h2>Your Personalized Workouts</h2>
+                <div id="recommendations" class="exercise-grid">Loading…</div>
+            </section>
+
+            <section class="workout-overview">
+                <h1>Your Workout Plan</h1>
+                <div class="workout-stats">
+                    <div class="stat-card card-interactive">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Workout Days</h3>
+                        <p id="workoutDays">-- days/week</p>
+                    </div>
+                    <div class="stat-card card-interactive">
+                        <i class="fas fa-clock"></i>
+                        <h3>Duration</h3>
+                        <p id="workoutDuration">-- minutes</p>
+                    </div>
+                    <div class="stat-card card-interactive">
+                        <i class="fas fa-fire"></i>
+                        <h3>Calories Burned</h3>
+                        <p id="caloriesBurned">-- kcal</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="workout-schedule" id="workoutSchedule">
+                <h2>Weekly Schedule</h2>
+                <div class="schedule-grid">
+                    <div class="day-card" id="monday">
+                        <h3>Monday</h3>
+                        <div class="workout-content">
+                            <p id="mondayWorkout">Loading...</p>
+                            <button class="btn btn-primary log-workout-btn" data-day="monday">Log Workout</button>
+                        </div>
+                    </div>
+                    <div class="day-card" id="tuesday">
+                        <h3>Tuesday</h3>
+                        <div class="workout-content">
+                            <p id="tuesdayWorkout">Loading...</p>
+                            <button class="btn btn-primary log-workout-btn" data-day="tuesday">Log Workout</button>
+                        </div>
+                    </div>
+                    <div class="day-card" id="wednesday">
+                        <h3>Wednesday</h3>
+                        <div class="workout-content">
+                            <p id="wednesdayWorkout">Loading...</p>
+                            <button class="btn btn-primary log-workout-btn" data-day="wednesday">Log Workout</button>
+                        </div>
+                    </div>
+                    <div class="day-card" id="thursday">
+                        <h3>Thursday</h3>
+                        <div class="workout-content">
+                            <p id="thursdayWorkout">Loading...</p>
+                            <button class="btn btn-primary log-workout-btn" data-day="thursday">Log Workout</button>
+                        </div>
+                    </div>
+                    <div class="day-card" id="friday">
+                        <h3>Friday</h3>
+                        <div class="workout-content">
+                            <p id="fridayWorkout">Loading...</p>
+                            <button class="btn btn-primary log-workout-btn" data-day="friday">Log Workout</button>
+                        </div>
+                    </div>
+                    <div class="day-card" id="saturday">
+                        <h3>Saturday</h3>
+                        <div class="workout-content">
+                            <p id="saturdayWorkout">Loading...</p>
+                            <button class="btn btn-primary log-workout-btn" data-day="saturday">Log Workout</button>
+                        </div>
+                    </div>
+                    <div class="day-card" id="sunday">
+                        <h3>Sunday</h3>
+                        <div class="workout-content">
+                            <p id="sundayWorkout">Loading...</p>
+                            <button class="btn btn-primary log-workout-btn" data-day="sunday">Log Workout</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="exercise-library card">
+                <h2>Interactive Exercise Explorer</h2>
+                <div class="explorer-controls">
+                    <input type="text" id="exerciseSearchInput" placeholder="Search exercises...">
+                    <select id="muscleFilter">
+                        <option value="">All Muscles</option>
+                        <option value="abdominals">Abdominals</option>
+                        <option value="biceps">Biceps</option>
+                        <option value="chest">Chest</option>
+                        <option value="lats">Lats</option>
+                        <option value="quadriceps">Quadriceps</option>
+                        <option value="shoulders">Shoulders</option>
+                        <option value="glutes">Glutes</option>
+                        <option value="hamstrings">Hamstrings</option>
+                    </select>
+                    <select id="equipmentFilter">
+                        <option value="">All Equipment</option>
+                        <option value="barbell">Barbell</option>
+                        <option value="dumbbell">Dumbbell</option>
+                        <option value="body_only">Bodyweight</option>
+                        <option value="machine">Machine</option>
+                        <option value="cable">Cable</option>
+                    </select>
+                    <select id="difficultyFilter">
+                        <option value="">All Difficulties</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="expert">Expert</option>
+                    </select>
+                    <button id="searchExercisesBtn" class="btn btn-primary">Search</button>
+                </div>
+                
+                <div id="explorerSpinner" style="display:none;">Loading exercises...</div>
+                <div id="explorerEmptyState" style="display:none;">No exercises found matching your criteria.</div>
+                
+                <div class="exercise-grid" id="explorerGrid">
+                    <!-- Cards will render here -->
+                </div>
+            </section>
+
+            <section class="saved-routines-section card" style="margin-top: 2rem;">
+                <h2>My Saved Routine</h2>
+                <div id="savedRoutinesGrid" class="exercise-grid">
+                    <p style="text-align:center; width:100%; color:var(--color-text-light);">Loading saved routines...</p>
+                </div>
+            </section>
+
+            <section class="workout-log card">
+                <h2>Workout History</h2>
+                <div class="workout-log-container table-responsive">
+                    <table id="workoutLogTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Workout</th>
+                                <th>Duration</th>
+                                <th>Calories</th>
+                                <th>Notes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="workoutLogBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="logWorkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Log Workout</h2>
+            <form id="logWorkoutForm">
+                <input type="hidden" id="workoutDay" name="workoutDay">
+                <div class="form-group">
+                    <label for="workoutType">Workout Type</label>
+                    <select id="workoutType" required>
+                        <option value="">Select Workout Type</option>
+                        <option value="strength">Strength Training</option>
+                        <option value="cardio">Cardio</option>
+                        <option value="hiit">HIIT</option>
+                        <option value="yoga">Yoga</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Duration (minutes)</label>
+                    <input type="number" id="duration" required min="1">
+                </div>
+                <div class="form-group">
+                    <label for="calories">Calories Burned</label>
+                    <input type="number" id="calories" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Log Workout</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/auth-guard.js"></script>
+    <script type="module" src="js/workouts.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

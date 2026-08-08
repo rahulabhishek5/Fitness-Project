@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Sample Bench Press",
+    "type": "strength",
+    "difficulty": "intermediate",
+    "instructions": "Lie on a bench and lift the barbell.",
+    "duration": 20
+  },
+  {
+    "name": "Sample Running",
+    "type": "cardio",
+    "difficulty": "beginner",
+    "instructions": "Run at a moderate pace.",
+    "duration": 30
+  },
+  {
+    "name": "Sample Yoga",
+    "type": "flexibility",
+    "difficulty": "beginner",
+    "instructions": "Perform a series of yoga poses.",
+    "duration": 45
+  }
+]

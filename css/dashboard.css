@@ -1,0 +1,168 @@
+/* fallow-ignore-file unused-file */
+/* dashboard.css */
+@import url('base.css');
+
+/* Dashboard Specific Styles */
+
+/* Welcome Section */
+.welcome-section {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-secondary) 100%);
+    color: var(--color-text-on-dark);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: var(--spacing-xl);
+}
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+.logo > img{
+    height: 80px;
+    width: auto;
+}
+
+.nav-links > a{
+    padding-right: var(--spacing-sm);
+    text-decoration: none;
+    color: var(--color-text-default); /* White text for nav links */
+}
+.welcome-section h1 {
+    color: var(--color-text-on-dark);
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.welcome-section p {
+    color: var(--color-text-muted-dark);
+    font-size: var(--font-size-lg);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card i {
+    color: var(--color-brand-primary);
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.stat-card h3 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.stat-card p {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--color-brand-primary);
+}
+
+/* Charts Section */
+.charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.chart-container {
+    /* Styles handled by .card base class */
+}
+
+.chart-container h2 {
+    color: var(--color-brand-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Recommendations Section */
+.recommendations {
+    margin-bottom: var(--spacing-xl);
+}
+
+.recommendation-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.recommendation-card {
+    text-align: center;
+}
+
+.recommendation-card i {
+    color: var(--color-brand-primary);
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.recommendation-card h3 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.recommendation-card p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* Quick Actions */
+.quick-actions {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+    min-width: 200px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+
+    .recommendation-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .action-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .welcome-section p {
+        font-size: var(--font-size-md);
+    }
+}

@@ -1,0 +1,497 @@
+/* fallow-ignore-file unused-file */
+/* Diet Specific Styles */
+@import url('base.css');
+main {
+    padding: var(--spacing-md) 0; /* Add some vertical padding to main content */
+}
+
+/* --- Profile Summary Section --- */
+.user-profile-summary {
+    margin-bottom: var(--spacing-lg); /* Add space below the profile summary */
+    text-align: left; /* Align text left within the card */
+    max-width: 700px; /* Increased max-width for better readability */
+    width: 100%; /* Ensure responsiveness */
+    margin: var(--spacing-lg) auto; /* Center the card and add top/bottom margin */
+}
+
+.user-profile-summary h3 {
+    color: var(--color-brand-primary); /* Use primary brand color for the heading */
+    margin-bottom: var(--spacing-md); /* Space below the heading */
+    font-size: var(--font-size-lg); /* Slightly larger font for the heading */
+    font-weight: 600;
+    text-align: center; /* Center the profile summary heading */
+}
+
+.user-profile-summary p {
+    margin-bottom: var(--spacing-xs); /* Smaller space between profile details */
+    font-size: var(--font-size-md); /* Standard text size */
+    color: var(--color-text-default); /* Dark text on light background */
+}
+
+.user-profile-summary p:last-child {
+    margin-bottom: 0; /* No margin below the last paragraph */
+}
+
+.user-profile-summary strong {
+    color: var(--color-text-light); /* Use a darker color for the labels for readability */
+    font-weight: 600; /* Keep bold */
+    display: inline-block; /* Allow setting a min-width */
+    min-width: 100px; /* Increased min-width for better alignment */
+    margin-right: var(--spacing-sm); /* Space between label and value */
+}
+
+
+/* --- Diet Overview (General Section Styling) --- */
+.diet-overview {
+    text-align: center; /* Keep text centered for main overview elements */
+    margin-bottom: var(--spacing-xl);
+}
+
+/* --- Progress Dashboard --- */
+.progress-dashboard {
+    margin-bottom: var(--spacing-xl);
+}
+
+.progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.progress-card {
+    background: var(--color-bg-card);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-sm);
+    border: 1px solid var(--color-border-default);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--color-text-default);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background-color: var(--color-bg-alt);
+    border-radius: var(--border-radius-full);
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s ease-out;
+}
+
+.bg-cal { background-color: var(--color-brand-primary); }
+.bg-protein { background-color: #3B82F6; } /* Blue */
+.bg-carbs { background-color: #F59E0B; } /* Yellow/Orange */
+.bg-fats { background-color: #EF4444; } /* Red */
+
+
+/* hidden helper */
+
+.log-list {
+  max-height: 250px;
+  overflow-y: auto;
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--border-radius);
+  background-color: var(--color-bg-alt);
+}
+
+/* Single logged‑meal entry */
+.logged-meal {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  background-color: var(--color-bg-default);
+  border-radius: var(--border-radius);
+  align-items: center;
+}
+
+/* Modal overlay */
+.modal {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: var(--color-bg-modal-overlay);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+
+/* Modal content box */
+.modal-content {
+  background: var(--color-bg-default);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius);
+  width: 90%; max-width: 400px;
+  box-shadow: var(--box-shadow-lg);
+  position: relative;
+}
+
+/* Close button (×) */
+.close-btn {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+}
+
+
+/* Removed redundant meal plan styles since we use Interactive Explorer CSS from workouts */
+
+/* --- Food Log Section --- */
+.meal-log {
+    margin-bottom: var(--spacing-xl);
+}
+
+.meal-log h2 {
+     text-align: center; /* Center the food log section title */
+     margin-bottom: var(--spacing-lg); /* Space below the title */
+     color: var(--color-text-default); /* Use default text color */
+     font-size: var(--font-size-xl);
+     font-weight: 600;
+}
+
+.food-log-container {
+    /* Inherits base card styles via the 'card' class in HTML */
+    /* background-color, padding, border-radius, box-shadow, color */
+    overflow-x: auto; /* Add horizontal scroll for small screens */
+}
+
+#foodLogTable {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Ensure table is wide enough on small screens */
+}
+
+#foodLogTable th {
+    background-color: var(--color-brand-secondary); /* Secondary color (black) for table headers background */
+    color: var(--color-brand-primary); /* Primary color for table header text */
+    padding: var(--spacing-sm);
+    text-align: left;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-brand-primary); /* Add a stronger border below headers */
+}
+
+#foodLogTable td {
+    padding: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border-default); /* Default border color */
+    color: var(--color-text-light); /* Darker text for readability */
+    font-size: var(--font-size-sm);
+}
+
+#foodLogTable tbody tr:last-child td {
+    border-bottom: none; /* Remove border from the last row in tbody */
+}
+
+#foodLogTable tfoot {
+    font-weight: 600;
+}
+
+#foodLogTable tfoot td {
+    padding-top: var(--spacing-sm);
+    border-top: 2px solid var(--color-border-default); /* Add a border above totals */
+    color: var(--color-text-default); /* Dark text for totals */
+}
+
+#foodLogTable tfoot td:first-child {
+    text-align: right;
+}
+
+
+/* --- Unified Log Food Modal --- */
+#logFoodModal .modal-content {
+    background-color: var(--color-bg-default);
+    color: var(--color-text-default);
+    max-width: 500px;
+}
+
+#foodForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+#foodForm .form-group {
+    margin-bottom: 0;
+}
+
+#foodForm label {
+    font-size: var(--font-size-sm);
+}
+
+#foodForm input[type="text"],
+#foodForm input[type="number"],
+#foodForm select {
+    font-size: var(--font-size-md);
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border-default);
+    color: var(--color-text-default);
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 900px) {
+    .meal-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+     .user-profile-summary {
+        max-width: 100%; /* Allow profile summary to take full width */
+     }
+}
+
+@media (max-width: 600px) {
+    .macros-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .meal-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .meal-macros {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    /* Ensure horizontal scroll for the food log table on small screens */
+    .food-log-container {
+        overflow-x: auto;
+    }
+
+     /* Adjust table cell padding on small screens */
+    #foodLogTable th,
+    #foodLogTable td {
+        padding: var(--spacing-xs);
+        font-size: var(--font-size-xs); /* Smaller font for table data */
+    }
+
+     /* Adjust spacing in modal form on small screens */
+    #logMealForm {
+        gap: var(--spacing-sm);
+    }
+}
+
+
+/* hide/unhide helper */
+.hidden { display: none !important; }
+
+/* 1. Make sure the container uses the grid */
+.meal-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-md);
+    padding: 0 var(--spacing-md);
+  }
+  
+  /* 2. Give each card a solid background & padding */
+  .meal-card {
+    background-color: var(--color-bg-alt);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border-default);
+    transition: var(--transition);
+  }
+  
+  /* 3. Add spacing inside each card */
+  .meal-card h4 {
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-md);
+    color: var(--color-brand-primary);
+  }
+  
+  .meal-card p {
+    margin: var(--spacing-xs) 0;
+    color: var(--color-text-default);
+    font-size: var(--font-size-sm);
+  }
+  
+  /* 4. Style the “View Recipe” link as a button */
+  .meal-card a {
+    display: inline-block;
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: var(--color-brand-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+  }
+  
+  .meal-card a:hover {
+    opacity: 0.9;
+  }
+  
+  /* 5. On hover, lift the card slightly */
+#foodLogTable tfoot td {
+    padding-top: var(--spacing-sm);
+    border-top: 2px solid var(--color-border-default); /* Add a border above totals */
+    color: var(--color-text-default); /* Dark text for totals */
+}
+
+#foodLogTable tfoot td:first-child {
+    text-align: right;
+}
+
+
+#diet-summary{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items:center;
+}
+/* --- Meal Logging Modal --- */
+/* Modal styles are largely inherited from base.css */
+#logMealModal .modal-content {
+    background-color: var(--color-bg-default);
+    color: var(--color-text-default);
+    max-width: 500px;
+}
+
+#logMealForm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+#logMealForm .form-group {
+    margin-bottom: 0; /* Remove extra margin from form groups within the modal form */
+}
+
+#logMealForm label {
+    font-size: var(--font-size-sm); /* Slightly smaller labels in modal form */
+}
+
+#logMealForm input[type="text"],
+#logMealForm input[type="number"] {
+    font-size: var(--font-size-md); /* Standard input size */
+}
+
+/* Removed duplicate modal overlays */
+
+/* --- Interactive Recipe Explorer CSS --- */
+.explorer-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.explorer-controls input,
+.explorer-controls select {
+    padding: 10px;
+    min-height: 44px;
+    box-sizing: border-box;
+}
+
+.explorer-controls input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+.explorer-controls button {
+    min-height: 44px;
+    box-sizing: border-box;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.recipe-card {
+    /* Base card styles inherited via .card-base in base.css */
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.recipe-info {
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    box-sizing: border-box;
+}
+
+.recipe-info h3 {
+    margin-top: 0;
+    margin-bottom: var(--spacing-xs);
+    font-size: var(--font-size-lg);
+    color: var(--color-text-default);
+}
+
+.recipe-instructions {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.recipe-image {
+    width: 100%;
+    height: 200px; /* Fixed height for uniformity */
+    object-fit: cover; /* Ensures images fill the box without squishing */
+    border-radius: var(--border-radius-sm);
+    margin-bottom: var(--spacing-sm);
+    border: 1px solid var(--color-border-default);
+}
+
+.recipe-instructions p {
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    margin-bottom: 0;
+}
+
+.log-recipe-btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Badges for Recipes — base .badges/.badge styles are in base.css */
+
+.badge-cal { background-color: rgba(255, 123, 0, 0.15); color: var(--color-brand-primary); }
+.badge-pro { background-color: rgba(59, 130, 246, 0.15); color: #60A5FA; }
+.badge-carb { background-color: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+
+/* Responsive Grid and Cards for Recipe Explorer */
+@media (max-width: 768px) {
+    .explorer-controls {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .explorer-controls input,
+    .explorer-controls select,
+    .explorer-controls button {
+        width: 100%;
+    }
+
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-info {
+        padding: 1rem; /* Reduce padding on mobile */
+    }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personalised Fitness App - Rep-wise delivers AI-powered personalised workout and diet plans. Start your fitness journey with intelligent tracking and adaptive recommendations.">
+    <meta property="og:title" content="Personalised Fitness App - Rep-wise">
+    <meta property="og:description" content="AI-powered personalised workout and diet plans tailored to your goals.">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="index.html">
+    <title>Personalised Fitness App - Rep-wise</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+
+    <video id="background-video" autoplay muted loop playsinline preload="metadata">
+        <source src="assets/shadow.webm" type="video/webm">
+        <source src="assets/shadow.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="page-wrapper">
+
+        <header id="main-header">
+            <div class="container">
+                <nav class="navbar">
+                    <a href="index.html" class="logo-container">
+                        <img src="assets/favicon.png" alt="Fitness App Logo" class="logo">
+                    </a>
+                    
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="login.html" class="btn btn-primary">Sign Up</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        
+        <section id="hero">
+            <div class="container hero-container">
+                <h1 class="hero-headline">Your AI-Powered Fitness Journey Starts Here</h1>
+                <p class="hero-subheadline">Get intelligent workout & diet recommendations tailored precisely to you.</p>
+                <!-- <a href="#signup" class="btn btn-primary btn-large">Get Started Today</a> -->
+                <a href="login.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </section>
+        
+        <section id="features" class="content-section">
+            <div class="container">
+                <h2 class="section-title">Unlock Your Potential</h2>
+                <p class="section-subtitle">Leverage AI to achieve your fitness goals faster and smarter.</p>
+                <img class="features-img" src="assets/dates.webp" alt="Healthy dates — nutritious food for your fitness diet" width="1880" height="986" loading="lazy">
+                <div class="features-grid">
+                    <a href="workouts.html" aria-label="Personalized Workouts">
+                    <div class="feature-card card-dark">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6M18 7l-1.4 1.4M6 17l-1.4 1.4M21 16l-1.4-1.4M3 8l-1.4-1.4M12 22v-4M12 6V2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M17 12h4M3 12h4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/></svg>
+                        </div>
+                        <h3>Personalized Workouts</h3>
+                        <p>AI crafts dynamic training plans that adapt to your progress and feedback.</p>
+                    </div></a>
+                    <a href="diet.html" aria-label="Custom Diet Plans">
+                    <div class="feature-card card-dark">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3z"/></svg>
+                        </div>
+                        <h3>Custom Diet Plans</h3>
+                        <p>Receive meal suggestions and macro tracking based on your goals and dietary needs.</p>
+                    </div></a>
+                    <a href="dashboard.html" aria-label="Intelligent Tracking">
+                    <div class="feature-card card-dark">
+                        <div class="feature-icon" aria-hidden="true">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 9 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                        </div>
+                        <h3>Intelligent Tracking</h3>
+                        <p>Monitor your progress effortlessly with smart analytics and visual reports.</p>
+                    </div></a>
+                </div>
+            </div>
+        </section>
+        
+
+        <section id="testimonials" class="content-section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Echoes of Strength</h2>
+                <p class="section-subtitle">See how Personalised Fitness App - Rep-wise is transforming lives.</p>
+                <div class="testimonial-grid">
+                    <!-- <img src="/assets/gym.webp" alt=""> -->
+                    <div class="testimonial-card card-dark">
+                        <blockquote>
+                            "The impediment to action advances action. What stands in the way becomes the way."
+                        </blockquote>
+                        <cite>
+                            <div>Marcus Aurelius </div>
+                        </cite>
+                    </div>
+                    <div class="testimonial-card card-dark">
+                        <blockquote>
+                            "A man’s health can be judged by which he takes two at a time—stairs or pills."
+                        </blockquote>
+                         <cite>
+                            <div>— Joan Welsh</div>
+                        </cite>
+                    </div>
+                     <div class="testimonial-card card-dark">
+                        <blockquote>
+                            "You have power over your mind — not outside events. Realize this, and you will find strength."
+                        </blockquote>
+                         <cite>
+                            <div>— Marcus Aureliu</div>
+                        </cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="content-section">
+             <div class="container about-content">
+                 <div class="about-text">
+                    <h2 class="section-title">About Us</h2>
+                    <p>We believe that everyone deserves a personalized path to fitness. Personalised Fitness App - Rep-wise combines cutting-edge artificial intelligence with exercise science and nutrition principles to create truly bespoke fitness and diet plans. Our mission is to empower you to reach your health goals through smart, adaptive, and motivating technology.</p>
+                    <a href="login.html" class="btn btn-primary">Sign Up</a>
+                 </div>
+                 <div class="about-vid">
+                    <video id="about-video" muted autoplay loop playsinline preload="none" controls title="About Personalised Fitness App - Rep-wise">
+                        <source src="assets/about-vid.webm" type="video/webm">
+                        <source src="assets/about-vid.mp4" type="video/mp4">
+                        <p>Your browser does not support HTML5 video.</p>
+                    </video>
+                 </div>
+             </div>
+        </section>
+
+        <footer id="main-footer">
+            <div class="container">
+                <p>&copy; 2025 Personalised Fitness App - Rep-wise. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+                </div>
+        </footer>
+
+    </div> 
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

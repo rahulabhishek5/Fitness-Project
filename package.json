@@ -1,0 +1,18 @@
+{
+  "name": "fitness-project",
+  "version": "1.0.0",
+  "description": "> A lightweight fitness web app for personalized workouts, diet guidance, and progress-focused tracking.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.2.1"
+  },
+  "dependencies": {
+    "firebase": "^10.14.1"
+  }
+}

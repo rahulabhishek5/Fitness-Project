@@ -1,0 +1,35 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+.fallow/
+
+# Environment and secret files
+.env
+.env.local
+.env.*.local
+*.pem
+
+# System & OS Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build outputs & caches
+dist/
+build/
+.cache/
+*.log
+
+# Temporary audit logs & local reports
+fallow-report.*
+fallow-audit.*
+*.bak
+AGENTS.md
+IMPLEMENTATION_PLAN.md

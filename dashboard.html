@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your personalised fitness dashboard — track your stats, workouts, and nutrition progress at a glance.">
+    <link rel="canonical" href="dashboard.html">
+    <title>Dashboard - Personalised Fitness App - Rep-wise</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <a href="dashboard.html" class="logo-container">
+                    <img src="assets/favicon.png" alt="Fitness App Logo" class="logo">
+                </a>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="diet.html">Diet</a></li>
+                    <li><a href="workouts.html">Workouts</a></li>
+                    <li><button id="logoutBtn" class="btn-logout">Logout</button></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="welcome-section">
+                <h1>Welcome, <span id="userName">User</span>!</h1>
+                <p>Here's your personalized fitness overview</p>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card card-interactive">
+                    <i class="fas fa-weight"></i>
+                    <h3>Current Weight</h3>
+                    <p id="currentWeight">-- kg</p>
+                </div>
+                <div class="stat-card card-interactive">
+                    <i class="fas fa-user"></i> <h3>Age</h3>
+                    <p id="userAge">--</p> </div>
+                 <div class="stat-card card-interactive">
+                    <i class="fas fa-ruler-vertical"></i> <h3>Height</h3>
+                    <p id="userHeight">-- cm</p> </div>
+                <div class="stat-card card-interactive">
+                    <i class="fas fa-venus-mars"></i> <h3>Gender</h3>
+                    <p id="userGender">--</p> </div>
+            </section>
+            <section class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="editProfileBtn">
+                        <i class="fas fa-user-edit"></i>
+                        Edit Profile
+                    </button>
+                    <button class="btn btn-primary" id="logMealBtn">
+                        <i class="fas fa-utensils"></i>
+                        Log Meal
+                    </button>
+                    <a href="workouts.html#workoutSchedule" class="btn btn-primary" id="logWorkoutBtn" style="text-decoration: none;">
+                        <i class="fas fa-dumbbell"></i>
+                        Log Workout
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content" style="max-height: 80vh; overflow-y: auto;">
+            <span class="close" id="closeEditProfileModal">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm" class="profile-form card-form">
+                <div class="form-group">
+                    <label for="editName">Name:</label>
+                    <input type="text" id="editName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAge">Age:</label>
+                    <input type="number" id="editAge" name="age" min="1" max="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="editGender">Gender:</label>
+                    <select id="editGender" name="gender" required>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="non-binary">Non-binary</option>
+                        <option value="prefer-not-say">Prefer not to say</option>
+                    </select>
+                </div>
+                <div class="form-group unit-group">
+                    <label for="editHeight">Height (cm):</label>
+                    <div class="input-with-unit"> 
+                        <input type="number" id="editHeight" name="height" step="0.1" min="1" required>
+                    </div>
+                </div>
+                <div class="form-group unit-group">
+                    <label for="editWeight">Weight (kg):</label>
+                    <div class="input-with-unit"> 
+                        <input type="number" id="editWeight" name="weight" step="0.1" min="1" required>
+                    </div>
+                </div>
+                <div class="form-group unit-group">
+                    <label>Activity level (sessions/week):</label>
+                    <div class="input-with-unit">
+                        <label><input type="radio" name="editActivity" value="0" /> 1</label>
+                        <label><input type="radio" name="editActivity" value="1" /> 2</label>
+                        <label><input type="radio" name="editActivity" value="2" /> 4</label>
+                        <label><input type="radio" name="editActivity" value="3" /> 6</label>
+                        <label><input type="radio" name="editActivity" value="4" /> 7</label>
+                    </div>
+                </div>
+                <div class="form-group unit-group">
+                    <label>Dieting type:</label>
+                    <div class="input-with-unit">
+                        <label><input type="radio" name="editDiettype" value="0" /> Lose</label>
+                        <label><input type="radio" name="editDiettype" value="1" /> Maintain</label>
+                        <label><input type="radio" name="editDiettype" value="2" /> Gain</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editDietaryPrefs">Dietary Preference:</label>
+                    <select id="editDietaryPrefs" name="dietaryPrefs" required>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="pescatarian">Pescatarian</option>
+                        <option value="omnivore">Omnivore</option>
+                        <option value="keto">Keto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editFitnessLevel">Fitness Level:</label>
+                    <select id="editFitnessLevel" name="fitnessLevel" required>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editGoals">Fitness Goals:</label>
+                    <input type="text" id="editGoals" name="goals" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTargetCalories">Daily Calorie Target:</label>
+                    <input type="number" id="editTargetCalories" name="targetCalories" min="800" max="4000" required />
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/auth-guard.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
